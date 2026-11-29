@@ -2,24 +2,24 @@
 
 Fill this in as you go. It is your evidence for the practical.
 
-**Name:** ____________________ **Student ID:** ____________ **Date:** ____________
+**Name:** Ahmed Ramy **Student ID:** 217380 **Group:** A1/Ai **Date:** ____________
 
 ## Part 1: Floci and Lab 6
 
 | Check | Result |
 |---|---|
-| `aws sts get-caller-identity` account | |
-| `CloudIssues` table status | |
-| `cloud-issue-api` function state | |
-| Way used (A Floci Dash / B Git Bash) | |
+| `aws sts get-caller-identity` account | 000000000000 |
+| `CloudIssues` table status | ACTIVE |
+| `cloud-issue-api` function state | Active |
+| Way used (A Floci Dash / B Git Bash) | B Git Bash |
 
 ## Part 2: Lambda code and settings
 
 | Key | Value set |
 |---|---|
-| `DYNAMODB_TABLE` | |
-| `CORS_ORIGINS` | |
-| `NODE_ENV` | |
+| `DYNAMODB_TABLE` | CloudIssues |
+| `CORS_ORIGINS` | http://localhost:4566 |
+| `NODE_ENV` | production |
 
 Checked with the other way? (yes/no): ____
 
@@ -64,23 +64,27 @@ Checked with the other way? (yes/no): ____
 | Evidence | Seen? |
 |---|---|
 | Network: OPTIONS 204 then POST 201 | Yes |
-| Network: OPTIONS then PATCH 200 | |
-| New issue in DynamoDB with status Resolved | |
-| Log lines for OPTIONS and POST, plus a REPORT line | |
-| No log line for T4 (DELETE). Why? | |
+| Network: OPTIONS then PATCH 200 | Yes. The logs show PATCH /api/issues/bc0192e8-.../status at 11:08:08 |
+| New issue in DynamoDB with status Resolved | Yes. The scan shows ISS-101 and "Checker test issue" both Resolved, plus the open issues |
+| Log lines for OPTIONS and POST, plus a REPORT line | Yes. Log lines exist for OPTIONS, POST, GET and PATCH |
+| No log line for T4 (DELETE). Why? | API Gateway has no DELETE route, so it answers 404 itself and Lambda is never invoked. Nothing reaches CloudWatch Logs |
 
 ## Part 6: Floci vs real AWS
 
 Four things that change on real AWS:
 
-1.
-2.
-3.
-4.
+1. The account and keys: my own AWS account and secret access keys instead of account 000000000000 and the keys "test".
+2. Permissions: they are always checked, so a missing permission gives AccessDenied. On Floci they are stored but not checked.
+3. The API address: a real internet name, https://<id>.execute-api.us-east-1.amazonaws.com, instead of the address I built myself ending in localhost.floci.io:4566.
+4. The bucket name and CORS_ORIGINS: the bucket name must be unique in the whole world (cloud-issue-web-<student-id>), and CORS_ORIGINS must be the real website address http://<bucket>.s3-website-us-east-1.amazonaws.com.
 
 One thing that does not change:
 
+Our code. The backend/ and frontend/ files are exactly the same on real AWS.
+
 Why a real website bucket needs a bucket policy, and what it allows:
+
+Real AWS blocks public buckets by default, to stop data being leaked by mistake. To publish a website I must switch off "Block public policy" for this one bucket and add a bucket policy. The policy in infra/s3/public-read-policy.json allows everyone (Principal "*") to read files (s3:GetObject) in this bucket only. Nobody can upload, list or delete. It is the smallest permission that makes the website work.
 
 ## Screenshots
 
