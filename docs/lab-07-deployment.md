@@ -2,7 +2,7 @@
 
 Fill this in as you go. It is your evidence for the practical.
 
-**Name:** Ahmed Ramy **Student ID:** 217380 **Group:** A1/Ai **Date:** ____________
+**Name:** Ahmed Ramy **Student ID:** 217380 **Group:** A1/Ai **Date:** 29 November 2026
 
 ## Part 1: Floci and Lab 6
 
@@ -21,7 +21,7 @@ Fill this in as you go. It is your evidence for the practical.
 | `CORS_ORIGINS` | http://localhost:4566 |
 | `NODE_ENV` | production |
 
-Checked with the other way? (yes/no): ____
+Checked with the other way? (yes/no): yes (aws lambda get-function-configuration --query Environment.Variables showed all three)
 
 ## Part 3: API Gateway
 
@@ -48,7 +48,7 @@ Checked with the other way? (yes/no): ____
 | Item | Value |
 |---|---|
 | Bucket | cloud-issue-web |
-| Files in bucket (`aws s3 ls`) | |
+| Files in bucket (`aws s3 ls`) | css/style.css, index.html, js/app.js, js/config.js, package-lock.json |
 | Website URL | http://localhost:4566/cloud-issue-web/index.html |
 | Header shows | API online: lambda (production) |
 | `bash infra/check-lab7.sh` result | 13 passed, 0 failed |
