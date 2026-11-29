@@ -4,7 +4,7 @@
 
 // Lab 7 Part 4: paste your API URL here (no slash at the end).
 // Example: 'http://k7c2x9pq1m.execute-api.localhost.floci.io:4566'
-const FLOCI_API = 'http://YOUR-API-ID.execute-api.localhost.floci.io:4566';
+const FLOCI_API = 'http://e79761ac4e.execute-api.localhost.floci.io:4566';
 
 // Optional real AWS deploy (infra/deploy-aws.sh fills this in for you)
 const AWS_API = 'https://YOUR-AWS-API-ID.execute-api.us-east-1.amazonaws.com';
