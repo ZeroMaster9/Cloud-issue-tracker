@@ -2,3 +2,7 @@ node_modules/
 .env 
 .DS_Store 
 Thumbs.db 
+
+# Lab 6: backend/lambda.zip is rebuilt with npm run zip; test results are local only
+lambda.zip
+out/
