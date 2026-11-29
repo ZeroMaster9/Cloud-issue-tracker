@@ -75,8 +75,17 @@ res.status(200).json(issue);
 next(error); 
 } 
 } 
+async function countIssues(req, res, next) {
+  try {
+    const issues = await issueService.readIssues();
+    res.status(200).json({ count: issues.length });
+  } catch (error) {
+    next(error);
+  }
+}
 module.exports = { 
 listIssues, 
 createIssue, 
-updateIssueStatus 
+updateIssueStatus,
+countIssues
 }; 
