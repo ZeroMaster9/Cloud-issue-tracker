@@ -60,7 +60,9 @@ if (!req.is('application/json')) {
 return sendError(res, 415, 'UNSUPPORTED_MEDIA_TYPE', 
 'Content-Type must be application/json.'); 
 } 
-const { status } = req.body; 
+// Lab 7: read the status from the JSON body. Fallback: ?status=... in the URL, because
+    // some API Gateway emulators do not pass the body of a PATCH request to Lambda.
+    const status = (req.body && req.body.status) || req.query.status;
 if (!statuses.has(status)) { 
 return sendError(res, 400, 'VALIDATION_ERROR', 
 'Status must be Open or Resolved.'); 

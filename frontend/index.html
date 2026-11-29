@@ -1,48 +1,44 @@
-<!DOCTYPE html> 
-<html lang="en"> 
-<head> 
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial
-scale=1.0"> 
-    <title>Cloud Issue Tracker</title> 
-    <link rel="stylesheet" href="css/style.css"> 
-</head> 
-<body> 
-<header class="app-header"> 
-    <h1>Cloud Issue Tracker <
-    <p>Report and track simple technical issues.</p> 
-</header> 
- 
-<main class="container"> 
-    <section class="panel"> 
-        <h2>Create Issue</h2> 
-        <form id="issue-form"> 
-            <label for="title">Title</label> 
-            <input id="title" name="title" type="text" required> 
- 
-            <label for="description">Description</label> 
-            <textarea id="description" name="description"></textarea> 
- 
-            <label for="priority">Priority</label> 
-            <select id="priority" name="priority" required> 
-                <option>Low</option> 
-                <option selected>Medium</option> 
-                <option>High</option> 
-            </select> 
- 
-            <button type="submit">Submit Issue</button> 
-        </form> 
-        <p id="form-message" aria-live="polite"></p> 
-    </section> 
- 
-    <section class="panel"> 
-        <h2>Current Issues</h2> 
-        <article class="issue-card"> 
-            <p><strong>Total issues:</strong> <span id="issue-count">0</span></p> 
-<div id="issues-list"></div> 
-        </article> 
-    </section> 
-</main> 
- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Issue Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+    <h1>Cloud Issue Tracker</h1>
+    <p>Report and track simple technical issues.</p>
+    <!-- Lab 7: shows where the API runs (filled in by app.js from GET /api/health) -->
+    <p id="api-status" class="api-status">Checking API...</p>
+</header>
+<main class="container">
+    <section class="panel">
+        <h2>Create Issue</h2>
+        <form id="issue-form">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required></textarea>
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority" required>
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+            <button type="submit">Submit Issue</button>
+        </form>
+        <p id="form-message" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+        <h2>Current Issues</h2>
+        <p><strong>Total issues:</strong> <span id="issue-count">0</span></p>
+        <div id="issues-list"></div>
+    </section>
+</main>
+<!-- Lab 5: config.js (API URL) must load before app.js. defer keeps this order. -->
 <script src="js/config.js" defer></script>
-<script src="js/app.js" defer></script> 
+<script src="js/app.js" defer></script>
+</body>
+</html>

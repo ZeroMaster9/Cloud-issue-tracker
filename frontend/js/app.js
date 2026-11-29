@@ -1,11 +1,16 @@
-const issueForm = document.querySelector('#issue-form'); 
-const titleInput = document.querySelector('#title'); 
-const descriptionInput = document.querySelector('#description'); 
-const priorityInput = document.querySelector('#priority'); 
-const issuesList = document.querySelector('#issues-list'); 
-const issueCount = document.querySelector('#issue-count'); 
-const formMessage = document.querySelector('#form-message'); 
+// Lab 5: the REST API is now the source of truth (no in-memory issues array).
+// API_BASE_URL and API_HEALTH_URL come from js/config.js (loaded first).
 
+const issueForm = document.querySelector('#issue-form');
+const titleInput = document.querySelector('#title');
+const descriptionInput = document.querySelector('#description');
+const priorityInput = document.querySelector('#priority');
+const issuesList = document.querySelector('#issues-list');
+const issueCount = document.querySelector('#issue-count');
+const formMessage = document.querySelector('#form-message');
+const apiStatus = document.querySelector('#api-status');
+
+// Send a request, parse the JSON body, and throw if the status is not 2xx
 async function apiRequest(url, options = {}) {
   const response = await fetch(url, options);
 
@@ -16,6 +21,7 @@ async function apiRequest(url, options = {}) {
   }
 
   if (!response.ok) {
+    // API errors look like { error: { code, message } } (see docs/api-contract.md)
     const message = body?.error?.message || `Request failed (${response.status})`;
     throw new Error(message);
   }
@@ -50,6 +56,7 @@ function renderIssues(issues) {
   });
 }
 
+// View: GET /api/issues
 async function loadIssues() {
   try {
     formMessage.textContent = 'Loading issues...';
@@ -62,6 +69,7 @@ async function loadIssues() {
   }
 }
 
+// Create: POST /api/issues
 issueForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -92,11 +100,14 @@ issueForm.addEventListener('submit', async (event) => {
   }
 });
 
+// Change status: PATCH /api/issues/{id}/status
 async function changeIssueStatus(issue) {
   const nextStatus = issue.status === 'Open' ? 'Resolved' : 'Open';
 
   try {
-    await apiRequest(`${API_BASE_URL}/${issue.id}/status`, {
+    // The status goes in the JSON body (the API contract) and also in the URL as a fallback
+    // for emulators that drop PATCH bodies.
+    await apiRequest(`${API_BASE_URL}/${issue.id}/status?status=${encodeURIComponent(nextStatus)}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json'
@@ -111,4 +122,18 @@ async function changeIssueStatus(issue) {
   }
 }
 
+// Lab 7: header line, e.g. "API online: lambda (production)"
+async function checkApi() {
+  try {
+    const health = await apiRequest(API_HEALTH_URL);
+    apiStatus.textContent = `API online: ${health.runtime || 'unknown'} (${health.environment})`;
+    apiStatus.className = 'api-status online';
+  } catch (error) {
+    console.error(error);
+    apiStatus.textContent = 'API not reachable: check FLOCI_API in js/config.js';
+    apiStatus.className = 'api-status offline';
+  }
+}
+
+checkApi();
 loadIssues();

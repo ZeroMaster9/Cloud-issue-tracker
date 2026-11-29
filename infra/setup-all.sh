@@ -28,8 +28,19 @@ aws lambda create-function --function-name cloud-issue-api \
   --role arn:aws:iam::000000000000:role/cloud-issue-api-role \
   --zip-file fileb://backend/lambda.zip --timeout 10 \
   --environment "Variables={DYNAMODB_TABLE=CloudIssues}" > /dev/null 2>&1 \
-|| aws lambda update-function-code --function-name cloud-issue-api \
-     --zip-file fileb://backend/lambda.zip > /dev/null
+|| {
+  # The function already exists (maybe from an older lab version): replace its code AND its
+  # settings, otherwise an old handler (e.g. index.handler) stays and Lambda cannot start.
+  echo "  cloud-issue-api already exists: updating its code and settings"
+  aws lambda update-function-code --function-name cloud-issue-api \
+    --zip-file fileb://backend/lambda.zip > /dev/null
+  aws lambda wait function-updated-v2 --function-name cloud-issue-api
+  aws lambda update-function-configuration --function-name cloud-issue-api \
+    --runtime nodejs24.x --handler lambda.handler \
+    --role arn:aws:iam::000000000000:role/cloud-issue-api-role --timeout 10 \
+    --environment "Variables={DYNAMODB_TABLE=CloudIssues}" > /dev/null
+  aws lambda wait function-updated-v2 --function-name cloud-issue-api
+}
 aws lambda wait function-active-v2 --function-name cloud-issue-api
 
 echo "5/5 Test: list issues"

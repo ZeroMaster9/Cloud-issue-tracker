@@ -6,3 +6,6 @@ Thumbs.db
 # Lab 6: backend/lambda.zip is rebuilt with npm run zip; test results are local only
 lambda.zip
 out/
+
+# Lab 7: your real-AWS student id (optional deploy)
+infra/.lab7-aws.env
