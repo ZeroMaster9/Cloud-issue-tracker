@@ -116,3 +116,7 @@ infra/      Deployment scripts, IAM policies, Floci docker-compose
 
 ```
 <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/fd223fcc-36fd-4a19-8837-26ad4fc7a08d" />
+
+## License
+
+MIT. See `LICENSE`.
