@@ -4,7 +4,9 @@ A full-stack issue tracker: report technical issues, set a priority, and track t
 
 **Live app:** https://cloud-issue-tracker-frontend-theta.vercel.app
 **Live API:** https://cloud-issue-tracker-five.vercel.app (try `/api/health` or `/api/issues`)
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/f36527c0-6750-4f1b-b548-7e42f4b16cf2" />
+
+<img width="1280" height="720" alt="Cloud Issue Tracker screenshot" src="https://github.com/user-attachments/assets/f36527c0-6750-4f1b-b548-7e42f4b16cf2" />
+
 ## Features
 
 - Create issues with a title, description and priority (Low, Medium, High)
@@ -14,7 +16,9 @@ A full-stack issue tracker: report technical issues, set a priority, and track t
 - CORS locked to known frontend origins
 - One Express codebase that runs in four places: your PC, Vercel, AWS Lambda behind API Gateway, and a local AWS emulator (Floci)
 - Storage is swappable without touching routes or controllers: local JSON file, Neon Postgres, or DynamoDB
-- <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/0419bb4e-3fd3-49a5-9130-db9097d559b8" />
+
+<img width="1280" height="720" alt="Cloud Issue Tracker screenshot" src="https://github.com/user-attachments/assets/0419bb4e-3fd3-49a5-9130-db9097d559b8" />
+
 ## Stack
 
 - **Backend:** Node.js, Express 5, serverless-http, AWS SDK v3 (DynamoDB), @neondatabase/serverless
@@ -115,4 +119,6 @@ docs/       API contract, AWS deployment record, load test results
 infra/      Deployment scripts, IAM policies, Floci docker-compose
 
 ```
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/fd223fcc-36fd-4a19-8837-26ad4fc7a08d" />
+
+<img width="1280" height="720" alt="Cloud Issue Tracker screenshot" src="https://github.com/user-attachments/assets/fd223fcc-36fd-4a19-8837-26ad4fc7a08d" />
+
