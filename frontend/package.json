@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-     "start": "node server.js", 
-   "dev": "node --watch server.js" 
+    "start": "http-server . -p 8080 -c-1",
+    "dev": "http-server . -p 8080 -c-1"
   },
   "keywords": [],
   "author": "",
