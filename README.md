@@ -104,7 +104,7 @@ The same Express app runs on AWS Lambda unchanged: `backend/lambda.js` wraps it 
 
 ## Load testing and security
 
-The scale and security work is written up with real numbers in [docs/lab-08-results.md](docs/lab-08-results.md): a k6 load test comparing one container against three behind a load balancer (p95 latency and requests per second for both runs), rate limiting that returns 429 past the limit, and an audit trail that records every write and every rate-limit rejection. The short version: on one laptop, three workers barely beat one because they share the same CPU, and the data shows it.
+The scale and security work is written up in [docs/lab-08-results.md](docs/lab-08-results.md): a k6 load test comparing one container against three behind a load balancer (p95 latency and requests per second for both runs), rate limiting that returns 429 past the limit, and an audit trail that records every write and every rate-limit rejection. The short version: on one laptop, three workers barely beat one because they share the same CPU, and the data shows it.
 
 ## Repository layout
 
