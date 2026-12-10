@@ -2,8 +2,8 @@
 
 A full-stack issue tracker: report technical issues, set a priority, and track them from Open to Resolved. The frontend and the API are both deployed and live.
 
-**Live app:** https://cloud-issue-tracker-frontend-theta.vercel.app
-**Live API:** https://cloud-issue-tracker-five.vercel.app (try `/api/health` or `/api/issues`)
+**Live app:** [Check the link here 🔗](https://cloud-issue-tracker-frontend-theta.vercel.app)
+**Live API:** [Check the link here 🔗](https://cloud-issue-tracker-five.vercel.app) (try `/api/health` or `/api/issues`)
 <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/f36527c0-6750-4f1b-b548-7e42f4b16cf2" />
 ## Features
 
